@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STAR WEAR — Ýokary Hilli Brend Eşikler</title>
+  <style>
+    :root {
+      --bg: #050608;
+      --card: #0e1017;
+      --card-2: #141824;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --blue: #0084ff;
+      --red: #ff2e4c;
+      --gold: #f5b942;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(0, 132, 255, 0.22), transparent 40%),
+        radial-gradient(circle at 90% 10%, rgba(255, 46, 76, 0.18), transparent 36%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 92px;
+      line-height: 1.45;
+    }
+
+    .wrap {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 18px 14px 28px;
+    }
+
+    /* Üst Kayan Şerit */
+    .ticker {
+      background: linear-gradient(90deg, rgba(0, 132, 255, 0.18), rgba(255, 46, 76, 0.18));
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-align: center;
+      color: #e2e8f0;
+      margin-bottom: 14px;
+    }
+
+    /* Hero - Markayı Öven Büyük Alan */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(20, 24, 36, 0.92), rgba(10, 12, 18, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 26px 20px 24px;
+      text-align: center;
+      margin-bottom: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .logo-wrap {
+      width: 108px;
+      height: 108px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--blue), #60a5fa, var(--red));
+      box-shadow: 0 0 36px rgba(0, 132, 255, 0.4);
+    }
+
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #000;
+      display: block;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(245, 185, 66, 0.12);
+      border: 1px solid rgba(245, 185, 66, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.04em;
+    }
+
+    .hero h1 {
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #ffffff, #93c5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-slogan {
+      font-size: 15px;
+      font-weight: 700;
+      color: #f1f5f9;
+      margin-top: 6px;
+    }
+
+    .hero-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 10px auto 18px;
+      max-width: 360px;
+    }
+
+    .hero-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 800;
+      transition: transform 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), #0057cc);
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(0, 132, 255, 0.32);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    /* Güven / Övgü İstatistikleri */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .trust-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .trust-num {
+      font-size: 15px;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .trust-txt {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    /* Bölüm Başlıkları */
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin: 4px 2px 12px;
+    }
+
+    .section-head h2 {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+    }
+
+    .section-head span {
+      font-size: 11px;
+      color: #60a5fa;
+      font-weight: 700;
+    }
+
+    /* Ürün Kartları — Full Görünüm */
+    .products {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .product-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: #0a0c12;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .product-media:active img {
+      transform: scale(1.03);
+    }
+
+    .chip-top {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(5, 6, 8, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .chip-hot {
+      background: rgba(255, 46, 76, 0.9);
+      border-color: rgba(255, 46, 76, 0.4);
+    }
+
+    .zoom-hint {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(5, 6, 8, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 11px;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    .price-pill {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      padding: 9px 16px;
+      border-radius: 14px;
+      background: rgba(5, 6, 8, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 18px;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .product-info {
+      padding: 16px;
+    }
+
+    .product-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .product-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: #cbd5e1;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .buy-btn {
+      flex-shrink: 0;
+      text-decoration: none;
+      padding: 11px 18px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--blue), #0057cc);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    /* Neden Biz? (Marka Övgü Kartı) */
+    .why-card {
+      margin-top: 22px;
+      background: linear-gradient(180deg, #111625, #0c0f18);
+      border: 1px solid rgba(96, 165, 250, 0.22);
+      border-radius: 24px;
+      padding: 18px;
+    }
+
+    .why-card h3 {
+      font-size: 17px;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .why-item {
+      display: flex;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .why-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .why-item strong {
+      display: block;
+      color: #fff;
+      font-size: 13px;
+    }
+
+    .why-item span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* İletişim ve Adres */
+    .contact-card {
+      margin-top: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 16px;
+    }
+
+    .c-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .c-row:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .c-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--card-2);
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .c-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .c-val {
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .c-val a {
+      color: #fff;
+      text-decoration: none;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 18px;
+    }
+
+    /* Alt Sabit Bar */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: rgba(5, 6, 8, 0.92);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px 14px;
+    }
+
+    .bottom-inner {
+      max-width: 500px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 10px;
+    }
+
+    /* Tam Ekran Fotoğraf Önizleme (Lightbox) */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.94);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 90vh;
+      border-radius: 16px;
+      object-fit: contain;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="wrap">
+    <div class="ticker">🔥 Täze Sezon Geldi · Şor Garadamak, "Dagdan" köçe</div>
+
+    <!-- Hero -->
+    <header class="hero">
+      <div class="logo-wrap">
+        <img src="logo.png" alt="STAR WEAR Logo" />
+      </div>
+      <div class="eyebrow">★ Saýlanan Stil · Ýokary Hil</div>
+      <h1>STAR WEAR</h1>
+      <p class="hero-slogan">Ýokary Hilli Brend Eşikler</p>
+      <p class="hero-desc">
+        Stiliňizi täzeläň! Rahat, berk we häzirki zaman eşikleri — ýerinde görüp, geýip barlap alyp bilersiňiz.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#katalog">Katalogy gör</a>
+        <a class="btn btn-outline" href="https://www.tiktok.com/@star_wear_eginesikler" target="_blank" rel="noopener">TikTok'a geç</a>
+      </div>
+    </header>
+
+    <!-- Güven Şeridi -->
+    <section class="trust-grid">
+      <div class="trust-box">
+        <div class="trust-num">100%</div>
+        <div class="trust-txt">Ýokary Hil</div>
+      </div>
+      <div class="trust-box">
+        <div class="trust-num">Amatly</div>
+        <div class="trust-txt">Baha Kepilligi</div>
+      </div>
+      <div class="trust-box">
+        <div class="trust-num">Täze</div>
+        <div class="trust-txt">Trend Modeller</div>
+      </div>
+    </section>
+
+    <!-- Ürün Kataloğu -->
+    <section id="katalog">
+      <div class="section-head">
+        <h2>Full Görünüşler</h2>
+        <span>Surata basyp ulalt</span>
+      </div>
+
+      <div class="products">
+        <!-- Ürün 1 -->
+        <article class="product-card">
+          <div class="product-media" onclick="openLightbox('urun1.png')">
+            <img src="urun1.png" alt="Skechers Gyşky Kurtka" />
+            <span class="chip-top chip-hot">Iň köp soralýan</span>
+            <span class="zoom-hint">⤢ Doly gör</span>
+            <div class="price-pill">450 TMT</div>
+          </div>
+          <div class="product-info">
+            <div class="product-title">Skechers Gyşky Kurtka</div>
+            <p class="product-desc">Sowuk howada ýyly saklaýan, ýeňil we örän şyk ak-ýaşyl dizaýn. Gündelik we sport stiline doly gelişýär.</p>
+            <div class="product-footer">
+              <div class="tags">
+                <span class="tag">Kapýuşonly</span>
+                <span class="tag">Gyşky</span>
+              </div>
+              <a class="buy-btn" href="tel:+99362876784">Sargyt et</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Ürün 2 -->
+        <article class="product-card">
+          <div class="product-media" onclick="openLightbox('urun2.png')">
+            <img src="urun2.png" alt="Nike Ak Switşot" />
+            <span class="chip-top">Trend</span>
+            <span class="zoom-hint">⤢ Doly gör</span>
+            <div class="price-pill">130 TMT</div>
+          </div>
+          <div class="product-info">
+            <div class="product-title">Nike Ak Switşot</div>
+            <p class="product-desc">Ýumşak mata, arassa ak reňk we uly Nike bezegi. Her gün üçin rahat we ýaraşykly saýlaw.</p>
+            <div class="product-footer">
+              <div class="tags">
+                <span class="tag">Ak reňk</span>
+                <span class="tag">Rahat</span>
+              </div>
+              <a class="buy-btn" href="tel:+99362876784">Sargyt et</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Ürün 3 -->
+        <article class="product-card">
+          <div class="product-media" onclick="openLightbox('urun3.png')">
+            <img src="urun3.png" alt="Gyzyl Üst-Alt Komplekt" />
+            <span class="chip-top">Doly Komplekt</span>
+            <span class="zoom-hint">⤢ Doly gör</span>
+            <div class="price-pill">340 TMT</div>
+          </div>
+          <div class="product-info">
+            <div class="product-title">Gyzyl Üst-Alt Komplekt</div>
+            <p class="product-desc">Zamokly ýokarky we rahat aşaky bölekden ybarat bordo reňkli sport komplekt. Ýokary görnüş we rahatlyk bir ýerde.</p>
+            <div class="product-footer">
+              <div class="tags">
+                <span class="tag">Bordo</span>
+                <span class="tag">Üst + Alt</span>
+              </div>
+              <a class="buy-btn" href="tel:+99362876784">Sargyt et</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Neden STAR WEAR -->
+    <section class="why-card">
+      <h3>Näme üçin STAR WEAR?</h3>
+      <div class="why-item">
+        <div>⭐</div>
+        <div>
+          <strong>Saýlanan Brend Görünüşler</strong>
+          <span>Her bir model hil we rahatlyk taýdan barlanyp saýlanýar.</span>
+        </div>
+      </div>
+      <div class="why-item">
+        <div>📍</div>
+        <div>
+          <strong>Ýerinde Görüp Barlamak</strong>
+          <span>Şor Garadamak, "Dagdan" köçedäki dükanynda geýip alyp bilersiňiz.</span>
+        </div>
+      </div>
+      <div class="why-item">
+        <div>⚡</div>
+        <div>
+          <strong>Çalt Habarlaşma</strong>
+          <span>Jaň ediň ýa-da TikTok'dan ýazyň — ölçeg we barlyk barada dessine jogap.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- İletişim -->
+    <section class="contact-card">
+      <div class="c-row">
+        <div class="c-ico">📍</div>
+        <div>
+          <div class="c-lbl">Salgymyz</div>
+          <div class="c-val">Şor Garadamak, "Dagdan" köçe</div>
+        </div>
+      </div>
+      <div class="c-row">
+        <div class="c-ico">📞</div>
+        <div>
+          <div class="c-lbl">Telefon 1</div>
+          <div class="c-val"><a href="tel:+99362876784">+993 62 87 67 84</a></div>
+        </div>
+      </div>
+      <div class="c-row">
+        <div class="c-ico">📞</div>
+        <div>
+          <div class="c-lbl">Telefon 2</div>
+          <div class="c-val"><a href="tel:+99361763703">+993 61 76 37 03</a></div>
+        </div>
+      </div>
+      <div class="c-row">
+        <div class="c-ico">🎵</div>
+        <div>
+          <div class="c-lbl">TikTok</div>
+          <div class="c-val"><a href="https://www.tiktok.com/@star_wear_eginesikler" target="_blank" rel="noopener">@star_wear_eginesikler</a></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>© 2026 STAR WEAR · Ýokary Hilli Brend Eşikler</footer>
+  </main>
+
+  <!-- Alt Sabit Bar -->
+  <nav class="bottom-bar">
+    <div class="bottom-inner">
+      <a class="btn btn-primary" href="tel:+99362876784">📞 Jaň etmek</a>
+      <a class="btn btn-outline" href="https://www.tiktok.com/@star_wear_eginesikler" target="_blank" rel="noopener">🎵 TikTok</a>
+    </div>
+  </nav>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" aria-label="Ýap">×</button>
+    <img id="lightbox-img" src="" alt="Doly görnüş" />
+  </div>
+
+  <script>
+    function openLightbox(src) {
+      document.getElementById("lightbox-img").src = src;
+      document.getElementById("lightbox").classList.add("open");
+    }
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+  </script>
+</body>
+</html>
